@@ -44,6 +44,14 @@ try {
     if (!$parsed || $parsed->format('Y-m-d') !== $date || (int)$parsed->format('Y') < 1000) result(422,['error'=>'Informe uma data válida.']);
     $time = $answers['Horário da cerimônia'] ?? '';
     if ($time !== '' && !preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D',$time)) result(422,['error'=>'Informe um horário válido.']);
+    if (isset($answers['WhatsApp'])) {
+        $phone = $answers['WhatsApp'];
+        if (!preg_match('/^(?:[0-9]{10,11}|\([0-9]{2}\) [0-9]{4,5}-[0-9]{4})$/D', $phone)) {
+            result(422,['error'=>'Informe um WhatsApp com DDD e 10 ou 11 dígitos.']);
+        }
+        $digits = preg_replace('/\D/', '', $phone);
+        $answers['WhatsApp'] = '(' . substr($digits, 0, 2) . ') ' . substr($digits, 2, -4) . '-' . substr($digits, -4);
+    }
     $sql = 'INSERT INTO questionnaire_responses (submission_key, bride, groom, wedding_date, venue, phone, answers) VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id)';
     $db = db(); $stmt=$db->prepare($sql);
     $stmt->execute([$key,$answers['Nome da noiva'],$answers['Nome do noivo'],$date,$answers['Local da cerimônia'],$answers['WhatsApp'] ?? null,json_encode($answers,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE)]);
