@@ -5,7 +5,7 @@ browser_headers();
 $error = '';
 try {
     start_session();
-    if (logged_in()) { header('Location: index.php'); exit; }
+    if (logged_in()) { header('Location: ./'); exit; }
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!valid_csrf($_POST['csrf'] ?? null)) { $error='Sessão expirada. Tente novamente.'; }
         else {
@@ -23,7 +23,7 @@ try {
                     session_regenerate_id(true);
                     $_SESSION=['admin_id'=>$admin['id'],'admin_username'=>$admin['username'],'last_activity'=>time(),'csrf'=>bin2hex(random_bytes(32))];
                     $pdo->prepare('DELETE FROM login_attempts WHERE attempt_key=?')->execute([$ipKey]);
-                    header('Location: index.php'); exit;
+                    header('Location: ./'); exit;
                 }
                 $error='Usuário ou senha incorretos.';
             }

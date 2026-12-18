@@ -52,7 +52,7 @@ function logged_in(): bool {
     return true;
 }
 function require_admin(): void {
-    if (!logged_in()) { header('Location: login.php'); exit; }
+    if (!logged_in()) { header('Location: login'); exit; }
     header('Cache-Control: no-store, private');
 }
 function browser_headers(): void {

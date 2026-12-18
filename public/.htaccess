@@ -1,0 +1,29 @@
+# URLs amigáveis (Apache 2.4 / mod_rewrite)
+DirectoryIndex index.php
+
+<IfModule mod_negotiation.c>
+    Options -MultiViews
+</IfModule>
+
+RewriteEngine On
+
+# Redireciona apenas acessos diretos GET/HEAD. Preserva query strings e POST.
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:\?|\s) [NC]
+RewriteRule ^index\.php$ / [R=302,L]
+
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+admin/index\.php(?:\?|\s) [NC]
+RewriteRule ^admin/index\.php$ /admin/ [R=302,L]
+
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+admin/login\.php(?:\?|\s) [NC]
+RewriteRule ^admin/login\.php$ /admin/login [R=302,L]
+
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^admin/login/$ /admin/login [R=302,L]
+
+# Reescrita interna: a URL pública não revela a extensão PHP.
+RewriteRule ^enviar$ submit.php [END]
+RewriteRule ^admin/login$ admin/login.php [END]
+RewriteRule ^admin/logout$ admin/logout.php [END]

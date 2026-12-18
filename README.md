@@ -15,13 +15,13 @@ Aplicação PHP 8.1+ e MySQL 5.7+ (ou MySQL 8), sem Composer e sem Node.js. Form
    unset ADMIN_PASSWORD
    ```
    O comando cria o usuário gabriella ou redefine sua senha, armazenando apenas o hash. Não há senha padrão no repositório.
-6. Abra o domínio para o formulário e `/admin/` para o painel. Faça um envio de teste e confirme que aparece na lista.
+6. Abra o domínio para o formulário e `/admin/` para o painel (login em `/admin/login`). O arquivo `public/.htaccess` configura as URLs amigáveis no Apache 2.4 com mod_rewrite e AllowOverride habilitados. Faça um envio de teste e confirme que aparece na lista.
 
 ## Teste local
 
 Com MySQL disponível e configuração criada, coloque `secure_cookies` como false exclusivamente no ambiente local HTTP:
 ```bash
-php -S localhost:8080 -t public
+php -S localhost:8080 -t public scripts/router.php
 ```
 Acesse http://localhost:8080/ e http://localhost:8080/admin/.
 
