@@ -15,9 +15,12 @@ CREATE TABLE IF NOT EXISTS questionnaire_responses (
     phone VARCHAR(60) NULL,
     answers JSON NOT NULL,
     read_at DATETIME NULL,
+    status ENUM('new','pending','responded','accepted','declined') NOT NULL DEFAULT 'new',
+    event_value DECIMAL(12,2) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_wedding_date (wedding_date),
     INDEX idx_read_at (read_at),
+    INDEX idx_status (status),
     INDEX idx_created_at (created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

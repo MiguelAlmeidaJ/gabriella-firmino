@@ -32,3 +32,23 @@ Acesse http://localhost:8080/ e http://localhost:8080/admin/.
 - Limitação de tentativas de login por endereço IP; configure proteção adicional/rate limiting no proxy ou hospedagem, especialmente no formulário público.
 - Respostas com autorização explícita, somente consultáveis após login. Não exponha credenciais nem dados de noivas no GitHub. Defina política de retenção e backup protegido adequada.
 - O endereço do Site anterior é apenas um protótipo estático: publique esta aplicação em um servidor PHP com MySQL para começar a receber respostas no painel.
+
+## Atualização do painel — gestão de propostas
+
+Para uma instalação existente:
+
+1. Faça backup do banco e dos arquivos atuais. Evite usar o painel enquanto atualiza.
+2. No phpMyAdmin, selecione o banco da aplicação e execute **uma única vez** `database/migrations/001_response_workflow.sql` (usuário com permissão ALTER). A migração preserva os registros e os usuários; respostas lidas passam a Não Respondida e as não lidas permanecem Novas. Para uma instalação nova, importe apenas `database/schema.sql` atualizado.
+3. Publique os arquivos atualizados, mantendo o `app/config.php` e o document root atuais. A nova página administrativa depende de `app/questionnaire.php`, `app/response-management.php` e `public/admin/workflow.js`, além das alterações em `public/admin/index.php`, `public/admin/style.css` e `public/submit.php`. Não exponha os diretórios privados.
+4. Entre no painel e confira os registros existentes. Ao abrir uma resposta Nova, ela se torna Não Respondida. Clique no selo de status para alterar a etapa. Ao selecionar Aceita, informe um valor positivo em reais. O valor pode ser ajustado voltando ao mesmo status; um valor anterior fica guardado caso a etapa seja alterada, mas só propostas Aceitas entram no total contratado.
+5. Use Editar para corrigir informações e respostas, ou Excluir para remover uma resposta específica definitivamente (com confirmação). Nenhuma resposta é excluída automaticamente pela migração.
+
+Testes de validação (na raiz do projeto, usando PHP 8.1+):
+
+```bash
+php tests/response-management.php
+php -l public/admin/index.php
+php -l public/submit.php
+```
+
+Para verificar a atualização com um banco de testes: envie um novo questionário, abra-o, altere para Respondida, aceite com um valor em reais, confira o valor e os indicadores, edite os dados, confira os filtros e exclua somente o registro de teste. Confirme que outras respostas permanecem intactas.
